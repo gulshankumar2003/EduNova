@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head') %>
+<body class="d-flex flex-column min-vh-100">
+    <%- include('partials/navbar') %>
+    <%- include('partials/flash') %>
+
+    <div class="container py-5 flex-grow-1" style="margin-top: 80px;">
+        <div class="row">
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm text-center p-4">
+                    <img src="<%= tutor.image || 'https://via.placeholder.com/300' %>" class="rounded-circle mb-3 mx-auto" style="width: 200px; height: 200px; object-fit: cover;">
+                    <h2 class="fw-bold"><%= tutor.name %></h2>
+                    <h5 class="text-primary"><%= tutor.subject %></h5>
+                    <div class="text-warning mb-3">
+                        <% for(let i=0; i < (tutor.rating || 5); i++) { %>★<% } %>
+                        <% for(let i=(tutor.rating || 5); i < 5; i++) { %>☆<% } %>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <a href="/chat/<%= tutor.user ? tutor.user._id : '#' %>" class="btn btn-success btn-lg rounded-pill">💬 Message Now</a>
+                        <a href="tel:<%= tutor.phone || '' %>" class="btn btn-outline-primary btn-lg rounded-pill">📞 Call</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-8">
+                <div class="card shadow-sm p-4">
+                    <h4 class="fw-bold mb-4">About the Expert</h4>
+                    <p class="lead"><%= tutor.description %></p>
+                    
+                    <hr class="my-4">
+                    
+                    <h5 class="fw-bold mb-3">Key Details</h5>
+                    <div class="row g-3 mb-4">
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-light rounded">
+                                <small class="text-muted d-block">Experience</small>
+                                <span class="fw-bold"><%= tutor.experience %> Years</span>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-light rounded">
+                                <small class="text-muted d-block">Member Since</small>
+                                <span class="fw-bold"><%= new Date(tutor._id.getTimestamp()).toLocaleDateString() %></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold mb-3">Skills & Specialties</h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <% if(tutor.skills && tutor.skills.length > 0) { %>
+                            <% tutor.skills.forEach(skill => { %>
+                                <span class="badge bg-primary px-3 py-2 rounded-pill"><%= skill %></span>
+                            <% }) %>
+                        <% } else { %>
+                            <span class="text-muted">No skills listed</span>
+                        <% } %>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+</body>
+</html>
